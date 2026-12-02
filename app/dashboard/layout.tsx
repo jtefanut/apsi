@@ -100,9 +100,7 @@ export default function DashboardLayout({
 
       {/* Zona principală: dreapta sidebar-ului, header în sus, conținut imediat sub */}
       <div className="md:ml-[272px] min-w-0">
-        <header
-          className="sticky top-0 z-20 flex-shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur px-4 py-3"
-        >
+        <header className="border-b border-slate-200 bg-white px-4 py-3 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div>
               <Link href="/dashboard" className="font-serif font-bold text-lg tracking-tight">
@@ -118,7 +116,7 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        <main className="p-4 min-h-[calc(100vh-4rem)]">{children}</main>
+        <main className="p-4">{children}</main>
       </div>
 
       {/* Buton hamburger mobile */}
