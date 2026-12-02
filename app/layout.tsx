@@ -20,6 +20,8 @@ import {
   X,
 } from 'lucide-react'
 
+import './globals.css'
+
 const NAV_ITEMS = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Clienți', href: '/clients', icon: Users },
