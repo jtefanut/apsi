@@ -41,7 +41,7 @@ export default function DashboardLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 mt-0 pt-0">
       {/* Sidebar desktop: fixat stânga, înălțime completă viewport, 272px */}
       <aside
         className="fixed inset-y-0 left-0 w-[272px] bg-white border-r border-slate-200 z-30 transform -translate-x-full transition-transform duration-200 md:translate-x-0 md:relative md:static md:z-auto"
@@ -100,7 +100,7 @@ export default function DashboardLayout({
 
       {/* Zona principală: dreapta sidebar-ului, header în sus, conținut imediat sub */}
       <div className="md:ml-[272px] min-w-0">
-        <header className="border-b border-slate-200 bg-white px-4 py-3 flex-shrink-0">
+        <header className="mt-0 pt-0 border-b border-slate-200 bg-white px-4 py-3 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div>
               <Link href="/dashboard" className="font-serif font-bold text-lg tracking-tight">
