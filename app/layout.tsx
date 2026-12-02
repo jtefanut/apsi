@@ -1,9 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useStore } from '@/lib/store'
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 import {
   LayoutDashboard,
   Users,
@@ -15,7 +13,6 @@ import {
   Server,
   Building2,
   BarChart3,
-  LogOut,
   Menu,
   X,
 } from 'lucide-react'
@@ -40,19 +37,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const { user, logout, isAuthenticated } = useStore()
-  const router = useRouter()
-  const [mounted, setMounted] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  useEffect(() => {
-    setMounted(true)
-    if (!isAuthenticated && typeof window !== 'undefined') {
-      router.push('/login')
-    }
-  }, [isAuthenticated, router])
-
-  // Shell identic pe server și client (fără hydration mismatch)
   return (
     <html lang="ro">
       <body className="bg-slate-50 text-slate-900 antialiased">
@@ -91,16 +77,6 @@ export default function RootLayout({
               )
             })}
           </nav>
-
-          <div className="absolute bottom-0 w-full p-4 border-t border-slate-200 bg-white">
-            <button
-              onClick={logout}
-              className="flex w-full items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
-            >
-              <LogOut size={18} />
-              Deconectare
-            </button>
-          </div>
         </aside>
 
         <div className="md:hidden fixed left-0 top-0 h-16 px-4 z-40">
@@ -113,30 +89,20 @@ export default function RootLayout({
         </div>
 
         <div className={`md:pl-64 min-h-screen`}>
-          {!mounted && <div className="p-6">Încărcare...</div>}
-          {mounted && (
-            <>
-              <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-slate-200 px-6 py-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h1 className="font-serif font-bold text-xl text-slate-900">
-                      EHMS — Eloquence Hosting Management
-                    </h1>
-                    <p className="text-sm text-slate-500">
-                      {user?.name} • {user?.role}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="hidden sm:block w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-semibold text-slate-700">
-                      {user?.name?.charAt(0)}
-                    </span>
-                  </div>
-                </div>
-              </header>
+          <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-slate-200 px-6 py-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="font-serif font-bold text-xl text-slate-900">
+                  EHMS — Eloquence Hosting Management
+                </h1>
+                <p className="text-sm text-slate-500">
+                  Panoul de control
+                </p>
+              </div>
+            </div>
+          </header>
 
-              <main className="p-6">{children}</main>
-            </>
-          )}
+          <main className="p-6">{children}</main>
         </div>
       </body>
     </html>
