@@ -14,7 +14,6 @@ import {
   Server,
   Building2,
   BarChart3,
-  LogOut,
   Menu,
   X,
 } from 'lucide-react'
@@ -78,16 +77,6 @@ export default function DashboardLayout({
             )
           })}
         </nav>
-
-        <div className="absolute bottom-0 w-full p-3 border-t border-slate-200 bg-white flex-shrink-0">
-          <button
-            onClick={() => {}}
-            className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
-          >
-            <LogOut size={16} />
-            Deconectare
-          </button>
-        </div>
       </aside>
 
       {/* Mobile overlay */}
