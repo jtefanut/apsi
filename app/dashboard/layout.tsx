@@ -42,9 +42,9 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Sidebar desktop: fix, 272px, 100vh */}
+      {/* Sidebar desktop: fixat stânga, înălțime completă viewport, 272px */}
       <aside
-        className="fixed left-0 top-0 h-screen w-[272px] bg-white border-r border-slate-200 z-30 transform -translate-x-full transition-transform duration-200 md:translate-x-0 md:relative md:static md:z-auto min-w-[272px]"
+        className="fixed inset-y-0 left-0 w-[272px] bg-white border-r border-slate-200 z-30 transform -translate-x-full transition-transform duration-200 md:translate-x-0 md:relative md:static md:z-auto"
       >
         <div className="flex items-center justify-between h-14 px-4 border-b border-slate-200 flex-shrink-0">
           <Link href="/dashboard" className="font-serif font-bold text-lg tracking-tight">
@@ -98,10 +98,11 @@ export default function DashboardLayout({
         />
       )}
 
-      {/* Main content area: starts immediately under header, right of sidebar */}
-      <div className="relative z-10 min-w-0 flex-1 md:ml-[272px]">
-        {/* Header: positioned immediately at top of main content */}
-        <header className="sticky top-0 z-20 flex-shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur px-4 py-3">
+      {/* Zona principală: dreapta sidebar-ului, header în sus, conținut imediat sub */}
+      <div className="md:ml-[272px] min-w-0">
+        <header
+          className="sticky top-0 z-20 flex-shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur px-4 py-3"
+        >
           <div className="flex items-center justify-between">
             <div>
               <Link href="/dashboard" className="font-serif font-bold text-lg tracking-tight">
@@ -117,13 +118,11 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 overflow-y-auto p-4">
-          {children}
-        </main>
+        <main className="p-4 min-h-[calc(100vh-4rem)]">{children}</main>
       </div>
 
-      {/* Mobile hamburger toggle */}
-      <div className="md:hidden fixed left-0 top-0 h-[4rem] px-3 z-40 flex-shrink-0">
+      {/* Buton hamburger mobile */}
+      <div className="md:hidden fixed left-0 top-0 z-40 flex-shrink-0">
         <button
           onClick={() => setSidebarOpen(true)}
           className="p-2 text-slate-500 hover:text-slate-900"
